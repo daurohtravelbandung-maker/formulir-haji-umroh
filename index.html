@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pendaftaran Haji &amp; Umroh — Dauroh Travel</title>
+  <link rel="icon" type="image/png" href="assets/logo-dauroh-travel.png">
+  <meta name="description" content="Portal resmi pendaftaran dan tabungan Haji Khusus serta Umroh Dauroh Travel.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Clean Architectural Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <img src="assets/logo-dauroh-travel.png" alt="Dauroh Travel — Hajj &amp; Umroh Services" class="brand-logo">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <h1 class="visually-hidden" id="brand-name">Dauroh Travel</h1>
+        <p class="brand-subtitle" id="brand-tagline">Portal Pendaftaran &amp; Tabungan Haji dan Umroh</p>
+      </div>
+
+      <a id="header-wa-link" class="header-help-btn" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+        </svg>
+        <span>Bantuan Admin</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- Banner Mode Simulasi -->
+    <div id="demo-banner" class="config-banner" role="status" hidden>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <div>
+        <strong>Mode Simulasi Aktif:</strong> URL Google Apps Script belum diisi di <code>config.js</code>. Seluruh alur formulir dapat diuji coba; ikuti <code>PANDUAN_INTEGRASI.md</code> untuk menghubungkan ke Google Sheets.
+      </div>
+    </div>
+
+    <div id="workspace-grid" class="workspace-grid">
+      <!-- Left Concierge Sidebar -->
+      <aside id="progress-nav" class="sidebar-rail" aria-label="Progres Pendaftaran">
+        <div class="rail-card">
+          <p class="rail-eyebrow">Tahapan Pendaftaran</p>
+
+          <!-- Mobile Compact Progress -->
+          <div class="mobile-progress-head">
+            <div class="mobile-progress-top">
+              <span id="mobile-step-count">Langkah 1 dari 4</span>
+              <span id="mobile-step-name" class="mobile-progress-step-name">Pilih Program</span>
+            </div>
+            <div class="mobile-progress-track" aria-hidden="true">
+              <div id="mobile-progress-fill" class="mobile-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Desktop Vertical Stepper -->
+          <ol class="progress-list">
+            <li class="progress-step is-active" data-step-indicator="1" aria-current="step">
+              <span class="step-badge">1</span>
+              <div class="step-meta">
+                <span class="step-label">Pilih Program</span>
+                <span class="step-sub">Umroh, Haji, atau Tabungan</span>
+              </div>
+            </li>
+            <li class="progress-step" data-step-indicator="2">
+              <span class="step-badge">2</span>
+              <div class="step-meta">
+                <span class="step-label">Data Diri</span>
+                <span class="step-sub">Identitas KTP &amp; kontak aktif</span>
+              </div>
+            </li>
+            <li class="progress-step" data-step-indicator="3">
+              <span class="step-badge">3</span>
+              <div class="step-meta">
+                <span class="step-label">Rencana Ibadah</span>
+                <span class="step-sub">Jumlah jamaah &amp; paket</span>
+              </div>
+            </li>
+            <li class="progress-step" data-step-indicator="4">
+              <span class="step-badge">4</span>
+              <div class="step-meta">
+                <span class="step-label">Review &amp; Kirim</span>
+                <span class="step-sub">Cek ulang &amp; persetujuan S&amp;K</span>
+              </div>
+            </li>
+          </ol>
+
+          <!-- Active Program Summary -->
+          <div id="active-program-bar" class="rail-program-box" hidden>
+            <div>
+              <div class="rail-program-label">Program Aktif</div>
+              <div id="active-program-label" class="rail-program-value">Pendaftaran Umroh</div>
+            </div>
+            <div class="rail-program-actions">
+              <span id="draft-status" class="draft-status" aria-live="polite"></span>
+              <button type="button" id="btn-change-program" class="link-btn">Ganti</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rail-trust-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>Data Anda tersimpan otomatis sebagai draft di browser dan hanya digunakan untuk administrasi resmi Dauroh Travel.</span>
+        </div>
+      </aside>
+
+      <!-- Right Main Form Card -->
+      <div class="wizard-card">
+        <form id="registration-form" class="wizard-body" method="POST" novalidate aria-labelledby="form-main-heading">
+          <span id="form-main-heading" class="visually-hidden">Formulir Pendaftaran dan Tabungan Haji dan Umroh Dauroh Travel</span>
+
+          <!-- Honeypot anti-spam -->
+          <div class="visually-hidden" aria-hidden="true">
+            <label for="website_url">Biarkan kosong</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <!-- ============================================================
+               STEP 1: PILIH PROGRAM
+               ============================================================ -->
+          <section class="step-panel" id="step-1" data-step="1">
+            <div class="step-header">
+              <span class="step-kicker">Langkah 1 dari 4</span>
+              <h2 class="step-title" tabindex="-1">Pilih Program Ibadah</h2>
+              <p class="step-desc">Pilih layanan pendaftaran atau tabungan yang ingin Anda ajukan. Data yang sudah diisi tetap tersimpan jika Anda mengganti program.</p>
+            </div>
+
+            <fieldset class="program-grid">
+              <legend class="visually-hidden">Jenis Program Haji &amp; Umroh</legend>
+
+              <label class="program-card">
+                <input type="radio" name="program" value="pendaftaran_umroh" class="visually-hidden" checked required>
+                <div class="program-card-top">
+                  <div class="program-meta-left">
+                    <div class="program-icon" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/>
+                        <path d="M3 10h18"/>
+                      </svg>
+                    </div>
+                    <span class="program-badge">Keberangkatan</span>
+                  </div>
+                  <span class="program-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                </div>
+                <span class="program-name">Pendaftaran Umroh</span>
+                <span class="program-summary">Daftar keberangkatan Umroh lengkap dengan pilihan jadwal, jenis paket, dan tipe kamar hotel.</span>
+              </label>
+
+              <label class="program-card">
+                <input type="radio" name="program" value="pendaftaran_haji" class="visually-hidden" required>
+                <div class="program-card-top">
+                  <div class="program-meta-left">
+                    <div class="program-icon" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7l8-4z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                      </svg>
+                    </div>
+                    <span class="program-badge">Kuota Resmi</span>
+                  </div>
+                  <span class="program-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                </div>
+                <span class="program-name">Pendaftaran Haji Khusus</span>
+                <span class="program-summary">Pendaftaran nomor porsi Haji Khusus resmi dengan bimbingan manasik dan pendampingan penuh.</span>
+              </label>
+
+              <label class="program-card">
+                <input type="radio" name="program" value="tabungan_umroh" class="visually-hidden" required>
+                <div class="program-card-top">
+                  <div class="program-meta-left">
+                    <div class="program-icon" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                        <line x1="2" y1="10" x2="22" y2="10"/>
+                      </svg>
+                    </div>
+                    <span class="program-badge">Tabungan</span>
+                  </div>
+                  <span class="program-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                </div>
+                <span class="program-name">Tabungan Umroh</span>
+                <span class="program-summary">Rencanakan dana ibadah Umroh secara bertahap melalui Virtual Account Bank Syariah.</span>
+              </label>
+
+              <label class="program-card">
+                <input type="radio" name="program" value="tabungan_haji" class="visually-hidden" required>
+                <div class="program-card-top">
+                  <div class="program-meta-left">
+                    <div class="program-icon" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"/>
+                        <path d="M2 9v1c0 1.1.9 2 2 2h1"/>
+                      </svg>
+                    </div>
+                    <span class="program-badge">Tabungan</span>
+                  </div>
+                  <span class="program-check" aria-hidden="true">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                </div>
+                <span class="program-name">Tabungan Haji Khusus</span>
+                <span class="program-summary">Persiapkan setoran awal hingga pelunasan Haji Khusus dengan sistem tabungan terencana.</span>
+              </label>
+            </fieldset>
+
+            <div class="wizard-actions" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" data-next-step="2" enterkeyhint="next">
+                <span>Lanjut ke Data Diri</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               STEP 2: DATA DIRI & KONTAK
+               ============================================================ -->
+          <section class="step-panel" id="step-2" data-step="2" hidden>
+            <div class="step-header">
+              <span class="step-kicker">Langkah 2 dari 4</span>
+              <h2 class="step-title" tabindex="-1">Data Pribadi &amp; Kontak</h2>
+              <p class="step-desc">Isikan identitas sesuai KTP atau Paspor agar proses verifikasi dokumen berjalan lancar.</p>
+            </div>
+
+            <fieldset class="form-section">
+              <legend class="form-section-legend">Identitas Jamaah</legend>
+              <div class="field-grid">
+                <div class="field span-2">
+                  <label class="field-label" for="nama_lengkap">
+                    <span>Nama Lengkap <span class="req-star" aria-hidden="true">*</span></span>
+                  </label>
+                  <span id="nama-hint" class="field-hint">Tulis lengkap sesuai KTP/Paspor tanpa gelar.</span>
+                  <input
+                    type="text"
+                    id="nama_lengkap"
+                    name="nama_lengkap"
+                    required
+                    minlength="3"
+                    maxlength="120"
+                    autocomplete="name"
+                    enterkeyhint="next"
+                    placeholder="Contoh: Ahmad Fauzi Ramadhan"
+                    aria-describedby="nama-hint"
+                    data-error="nama-error"
+                  >
+                  <span id="nama-error" class="error-msg">Mohon isi nama lengkap minimal 3 karakter.</span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="no_ktp">
+                    <span>Nomor KTP (NIK) <span class="req-star" aria-hidden="true">*</span></span>
+                    <span id="ktp-counter" class="char-counter" aria-live="polite">0/16 digit</span>
+                  </label>
+                  <span id="ktp-hint" class="field-hint">Tepat 16 digit angka sesuai e-KTP.</span>
+                  <input
+                    type="text"
+                    id="no_ktp"
+                    name="no_ktp"
+                    required
+                    inputmode="numeric"
+                    pattern="\d{16}"
+                    minlength="16"
+                    maxlength="16"
+                    autocorrect="off"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    placeholder="3275011205900001"
+                    aria-describedby="ktp-hint"
+                    data-error="ktp-error"
+                  >
+                  <span id="ktp-error" class="error-msg">Nomor KTP harus terdiri dari tepat 16 digit angka.</span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="tempat_lahir">
+                    <span>Tempat Lahir <span class="req-star" aria-hidden="true">*</span></span>
+                  </label>
+                  <span id="tempat-hint" class="field-hint">Kota/kabupaten kelahiran sesuai KTP.</span>
+                  <input
+                    type="text"
+                    id="tempat_lahir"
+                    name="tempat_lahir"
+                    required
+                    minlength="2"
+                    maxlength="80"
+                    enterkeyhint="next"
+                    placeholder="Contoh: Jakarta Selatan"
+                    aria-describedby="tempat-hint"
+                    data-error="tempat-error"
+                  >
+                  <span id="tempat-error" class="error-msg">Mohon isi kota/kabupaten tempat lahir.</span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="tanggal_lahir">
+                    <span>Tanggal Lahir <span class="req-star" aria-hidden="true">*</span></span>
+                  </label>
+                  <span id="tgllahir-hint" class="field-hint">Sesuai tanggal lahir pada KTP/Paspor.</span>
+                  <input
+                    type="date"
+                    id="tanggal_lahir"
+                    name="tanggal_lahir"
+                    required
+                    autocomplete="bday"
+                    enterkeyhint="next"
+                    aria-describedby="tgllahir-hint"
+                    data-error="tgllahir-error"
+                  >
+                  <span id="tgllahir-error" class="error-msg">Mohon pilih tanggal lahir yang valid.</span>
+                </div>
+
+                <div class="field">
+                  <fieldset class="choice-fieldset">
+                    <legend>Jenis Kelamin <span class="req-star" aria-hidden="true">*</span></legend>
+                    <span class="field-hint" style="display:block;margin-block-end:0.35rem;">Pilih sesuai identitas pada KTP/Paspor.</span>
+                    <div class="pill-group">
+                      <div class="pill-option">
+                        <input type="radio" id="jk_laki" name="jenis_kelamin" value="Laki-laki" required data-error="jk-error">
+                        <label class="pill-label" for="jk_laki">Laki-laki</label>
+                      </div>
+                      <div class="pill-option">
+                        <input type="radio" id="jk_perempuan" name="jenis_kelamin" value="Perempuan" required data-error="jk-error">
+                        <label class="pill-label" for="jk_perempuan">Perempuan</label>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <span id="jk-error" class="error-msg">Mohon pilih jenis kelamin.</span>
+                </div>
+
+                <div class="field span-2">
+                  <fieldset class="choice-fieldset">
+                    <legend>Kewarganegaraan <span class="req-star" aria-hidden="true">*</span></legend>
+                    <div class="pill-group">
+                      <div class="pill-option">
+                        <input type="radio" id="wn_wni" name="kewarganegaraan_tipe" value="WNI" checked required>
+                        <label class="pill-label" for="wn_wni">WNI (Indonesia)</label>
+                      </div>
+                      <div class="pill-option">
+                        <input type="radio" id="wn_wna" name="kewarganegaraan_tipe" value="WNA" required>
+                        <label class="pill-label" for="wn_wna">WNA (Warga Negara Asing)</label>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div class="field span-2" id="wna-country-field" hidden>
+                  <label class="field-label" for="negara_wna">
+                    <span>Asal Negara (WNA) <span class="req-star" aria-hidden="true">*</span></span>
+                  </label>
+                  <input
+                    type="text"
+                    id="negara_wna"
+                    name="negara_wna"
+                    maxlength="60"
+                    placeholder="Contoh: Malaysia / Singapura"
+                    data-error="wna-error"
+                  >
+                  <span id="wna-error" class="error-msg">Mohon sebutkan negara kewarganegaraan Anda.</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend class="form-section-legend">Kontak &amp; Alamat Domisili</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field-label" for="no_hp">
+                    <span>No. HP (WhatsApp) <span class="req-star" aria-hidden="true">*</span></span>
+                  </label>
+                  <span id="hp-hint" class="field-hint">Nomor aktif untuk koordinasi jadwal &amp; dokumen.</span>
+                  <input
+                    type="tel"
+                    id="no_hp"
+                    name="no_hp"
+                    required
+                    inputmode="tel"
+                    autocomplete="tel"
+                    pattern="(\+62|62|0)8[0-9]{8,12}"
+                    autocorrect="off"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    placeholder="081234567890"
+                    aria-describedby="hp-hint"
+                    data-error="hp-error"
+                  >
+                  <span id="hp-error" class="error-msg">Masukkan nomor WhatsApp Indonesia yang valid (contoh: 081234567890).</span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="email">
+                    <span>Email Aktif <span class="req-star" aria-hidden="true">*</span></span>
+                  </label>
+                  <span id="email-hint" class="field-hint">Untuk pengiriman informasi resmi pendaftaran.</span>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    autocorrect="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    enterkeyhint="next"
+                    placeholder="nama@email.com"
+                    aria-describedby="email-hint"
+                    data-error="email-error"
+                  >
+                  <span id="email-error" class="error-msg">Masukkan alamat email yang valid (contoh: nama@email.com).</span>
+                </div>
+
+                <div class="field span-2">
+                  <label class="field-label" for="alamat">
+                    <span>Alamat Lengkap <span class="req-star" aria-hidden="true">*</span></span>
+                  </label>
+                  <span id="alamat-hint" class="field-hint">Sertakan nama jalan, nomor rumah, RT/RW, kelurahan, kecamatan, dan kota.</span>
+                  <textarea
+                    id="alamat"
+                    name="alamat"
+                    required
+                    minlength="10"
+                    maxlength="400"
+                    autocomplete="street-address"
+                    placeholder="Contoh: Jl. Merdeka No. 12, RT 03/RW 05, Kebayoran Baru, Jakarta Selatan"
+                    aria-describedby="alamat-hint"
+                    data-error="alamat-error"
+                  ></textarea>
+                  <span id="alamat-error" class="error-msg">Mohon isi alamat lengkap minimal 10 karakter.</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn btn-secondary" data-prev-step="1" enterkeyhint="previous">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Kembali</span>
+              </button>
+              <button type="button" class="btn btn-primary" data-next-step="3" enterkeyhint="next">
+                <span>Lanjut ke Rencana Ibadah</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               STEP 3: DETAIL RENCANA IBADAH
+               ============================================================ -->
+          <section class="step-panel" id="step-3" data-step="3" hidden>
+            <div class="step-header">
+              <span class="step-kicker">Langkah 3 dari 4</span>
+              <h2 class="step-title" tabindex="-1">Detail Rencana Ibadah</h2>
+              <p class="step-desc" id="step3-desc">Lengkapi riwayat ibadah, jumlah jamaah, dan preferensi paket Anda.</p>
+            </div>
+
+            <fieldset class="form-section">
+              <legend class="form-section-legend">Riwayat &amp; Kepesertaan</legend>
+              <div class="field-grid">
+                <div class="field span-2">
+                  <fieldset class="choice-fieldset">
+                    <legend>Sudah pernah Haji / Umroh sebelumnya? <span class="req-star" aria-hidden="true">*</span></legend>
+                    <div class="pill-group">
+                      <div class="pill-option">
+                        <input type="radio" id="riwayat_belum" name="pernah_haji_umroh" value="Belum Pernah" required data-error="riwayat-error">
+                        <label class="pill-label" for="riwayat_belum">Belum Pernah</label>
+                      </div>
+                      <div class="pill-option">
+                        <input type="radio" id="riwayat_umroh" name="pernah_haji_umroh" value="Pernah Umroh" required data-error="riwayat-error">
+                        <label class="pill-label" for="riwayat_umroh">Pernah Umroh</label>
+                      </div>
+                      <div class="pill-option">
+                        <input type="radio" id="riwayat_haji" name="pernah_haji_umroh" value="Pernah Haji" required data-error="riwayat-error">
+                        <label class="pill-label" for="riwayat_haji">Pernah Haji</label>
+                      </div>
+                      <div class="pill-option">
+                        <input type="radio" id="riwayat_keduanya" name="pernah_haji_umroh" value="Pernah Keduanya" required data-error="riwayat-error">
+                        <label class="pill-label" for="riwayat_keduanya">Pernah Keduanya</label>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <span id="riwayat-error" class="error-msg">Mohon pilih riwayat Haji/Umroh Anda.</span>
+                </div>
+
+                <div class="field span-2">
+                  <fieldset class="choice-fieldset">
+                    <legend>Pendaftaran Untuk <span class="req-star" aria-hidden="true">*</span></legend>
+                    <div class="pill-group">
+                      <div class="pill-option">
+                        <input type="radio" id="untuk_sendiri" name="pendaftaran_untuk" value="Sendiri" required data-error="untuk-error">
+                        <label class="pill-label" for="untuk_sendiri">Sendiri</label>
+                      </div>
+                      <div class="pill-option">
+                        <input type="radio" id="untuk_keluarga" name="pendaftaran_untuk" value="Sendiri & Anggota Keluarga" required data-error="untuk-error">
+                        <label class="pill-label" for="untuk_keluarga">Sendiri &amp; Keluarga</label>
+                      </div>
+                      <div class="pill-option">
+                        <input type="radio" id="untuk_orang_lain" name="pendaftaran_untuk" value="Orang Lain" required data-error="untuk-error">
+                        <label class="pill-label" for="untuk_orang_lain">Orang Lain</label>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <span id="untuk-error" class="error-msg">Mohon pilih peruntukan pendaftaran.</span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="jumlah_jamaah">
+                    <span>Jumlah Jamaah <span class="req-star" aria-hidden="true">*</span></span>
+                  </label>
+                  <span id="jamaah-hint" class="field-hint">Otomatis 1 orang jika mendaftar untuk diri sendiri.</span>
+                  <div class="stepper-wrap">
+                    <button type="button" class="stepper-btn" id="btn-jamaah-minus" aria-label="Kurangi jumlah jamaah">&minus;</button>
+                    <input
+                      type="number"
+                      id="jumlah_jamaah"
+                      name="jumlah_jamaah"
+                      required
+                      min="1"
+                      max="50"
+                      value="1"
+                      inputmode="numeric"
+                      aria-describedby="jamaah-hint"
+                      data-error="jamaah-error"
+                    >
+                    <button type="button" class="stepper-btn" id="btn-jamaah-plus" aria-label="Tambah jumlah jamaah">+</button>
+                  </div>
+                  <span id="jamaah-error" class="error-msg">Masukkan jumlah jamaah yang valid (minimal 1 orang).</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Khusus Pendaftaran Umroh -->
+            <fieldset class="form-section" id="umroh-package-section">
+              <legend class="form-section-legend">Keberangkatan &amp; Paket Umroh</legend>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field-label" for="tgl_berangkat">
+                    <span>Rencana Tanggal Keberangkatan <span class="req-star" aria-hidden="true">*</span></span>
+                  </label>
+                  <span id="berangkat-hint" class="field-hint">Pilih perkiraan tanggal keberangkatan.</span>
+                  <input
+                    type="date"
+                    id="tgl_berangkat"
+                    name="tgl_berangkat"
+                    required
+                    aria-describedby="berangkat-hint"
+                    data-error="berangkat-error"
+                  >
+                  <span id="berangkat-error" class="error-msg">Mohon pilih rencana tanggal keberangkatan.</span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="jenis_paket">
+                    <span>Jenis Paket Umroh <span class="req-star" aria-hidden="true">*</span></span>
+                  </label>
+                  <span id="paket-hint" class="field-hint">Pilih kategori paket perjalanan Anda.</span>
+                  <select
+                    id="jenis_paket"
+                    name="jenis_paket"
+                    required
+                    aria-describedby="paket-hint"
+                    data-error="paket-error"
+                  >
+                    <option value="">Pilih jenis paket</option>
+                  </select>
+                  <span id="paket-error" class="error-msg">Mohon pilih jenis paket Umroh.</span>
+                </div>
+
+                <div class="field span-2">
+                  <fieldset class="choice-fieldset">
+                    <legend>Jenis Kamar Hotel <span class="req-star" aria-hidden="true">*</span></legend>
+                    <div class="room-grid">
+                      <div class="room-card">
+                        <input type="radio" id="kamar_quad" name="jenis_kamar" value="Quad (4 Orang)" required data-error="kamar-error">
+                        <label class="room-label" for="kamar_quad">
+                          <strong>Quad</strong>
+                          <span>4 Orang / Kamar</span>
+                        </label>
+                      </div>
+                      <div class="room-card">
+                        <input type="radio" id="kamar_triple" name="jenis_kamar" value="Triple (3 Orang)" required data-error="kamar-error">
+                        <label class="room-label" for="kamar_triple">
+                          <strong>Triple</strong>
+                          <span>3 Orang / Kamar</span>
+                        </label>
+                      </div>
+                      <div class="room-card">
+                        <input type="radio" id="kamar_double" name="jenis_kamar" value="Double (2 Orang)" required data-error="kamar-error">
+                        <label class="room-label" for="kamar_double">
+                          <strong>Double</strong>
+                          <span>2 Orang / Kamar</span>
+                        </label>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <span id="kamar-error" class="error-msg">Mohon pilih jenis kamar hotel.</span>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Catatan Tambahan -->
+            <fieldset class="form-section">
+              <legend class="form-section-legend">Catatan Tambahan (Opsional)</legend>
+              <div class="field-grid">
+                <div class="field span-2">
+                  <label class="field-label" for="catatan">
+                    <span>Catatan atau Permintaan Khusus</span>
+                  </label>
+                  <span id="catatan-hint" class="field-hint">Misalnya: kebutuhan kursi roda, nama anggota keluarga, atau permintaan khusus lainnya.</span>
+                  <textarea
+                    id="catatan"
+                    name="catatan"
+                    maxlength="500"
+                    placeholder="Tulis catatan tambahan jika ada..."
+                    aria-describedby="catatan-hint"
+                  ></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn btn-secondary" data-prev-step="2" enterkeyhint="previous">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Kembali</span>
+              </button>
+              <button type="button" class="btn btn-primary" data-next-step="4" enterkeyhint="next">
+                <span>Lanjut ke Review</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               STEP 4: REVIEW DATA & SYARAT KETENTUAN
+               ============================================================ -->
+          <section class="step-panel" id="step-4" data-step="4" hidden>
+            <div class="step-header">
+              <span class="step-kicker">Langkah 4 dari 4</span>
+              <h2 class="step-title" tabindex="-1">Review Data &amp; Syarat Ketentuan</h2>
+              <p class="step-desc">Periksa kembali data Anda sebelum dikirimkan. Anda dapat mengubah bagian mana pun sebelum menyetujui syarat &amp; ketentuan.</p>
+            </div>
+
+            <div id="review-summary" class="review-grid"></div>
+
+            <div class="tnc-wrapper">
+              <div class="tnc-header">
+                <h3 id="tnc-heading">Syarat &amp; Ketentuan</h3>
+                <span class="tnc-badge">Wajib Dibaca</span>
+              </div>
+              <div id="tnc-content" class="tnc-scroll" tabindex="0" aria-label="Isi Syarat dan Ketentuan"></div>
+            </div>
+
+            <div class="field">
+              <label class="consent-box" for="persetujuan_snk">
+                <input type="checkbox" id="persetujuan_snk" name="persetujuan_snk" required data-error="snk-error">
+                <span class="consent-text" id="consent-label-text">
+                  Saya menyatakan bahwa data yang saya isikan adalah benar, dan saya telah membaca serta menyetujui seluruh Syarat &amp; Ketentuan yang berlaku.
+                </span>
+              </label>
+              <span id="snk-error" class="error-msg">Anda wajib mencentang persetujuan Syarat &amp; Ketentuan sebelum mengirim pendaftaran.</span>
+            </div>
+
+            <div id="submit-alert" class="submit-alert" role="alert" hidden></div>
+
+            <div class="wizard-actions">
+              <button type="button" class="btn btn-secondary" data-prev-step="3" enterkeyhint="previous">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>Kembali</span>
+              </button>
+              <button type="submit" id="btn-submit" class="btn btn-accent" enterkeyhint="send">
+                <span id="btn-submit-text">Kirim Pendaftaran</span>
+                <span id="btn-submit-spinner" class="spinner" hidden aria-hidden="true"></span>
+              </button>
+            </div>
+          </section>
+
+          <!-- ============================================================
+               STEP 5: KONFIRMASI BERHASIL
+               ============================================================ -->
+          <section class="step-panel" id="step-5" data-step="5" hidden>
+            <div class="success-panel">
+              <div class="print-only-header">
+                <img src="assets/logo-dauroh-travel.png" alt="Dauroh Travel" class="print-logo">
+              </div>
+              <div class="success-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <h2 class="step-title" tabindex="-1" id="success-title">Pendaftaran Berhasil Dikirim</h2>
+              <p class="step-desc" id="success-subtitle" style="margin-inline:auto;">Alhamdulillah, data pendaftaran Anda telah tercatat. Tim Dauroh Travel akan segera menghubungi Anda melalui WhatsApp.</p>
+
+              <div class="reg-id-box">
+                <span class="reg-id-label">Nomor Registrasi</span>
+                <span class="reg-id-value" id="success-reg-id">UMR-00000000-0000</span>
+              </div>
+
+              <div class="review-card success-meta">
+                <div class="review-card-head">
+                  <h3>Ringkasan Bukti Pendaftaran</h3>
+                  <span id="success-mode-badge" class="program-badge">Tersimpan</span>
+                </div>
+                <dl id="success-summary-list" class="review-list"></dl>
+              </div>
+
+              <div class="success-actions">
+                <a id="btn-wa-confirm" class="btn btn-whatsapp" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                  </svg>
+                  <span>Konfirmasi via WhatsApp</span>
+                </a>
+                <button type="button" id="btn-print" class="btn btn-secondary">
+                  <span>Cetak / Simpan PDF</span>
+                </button>
+                <button type="button" id="btn-new-registration" class="btn btn-primary">
+                  <span>Daftar Jamaah Lain</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="footer-year"></span> <span id="footer-brand">Dauroh Travel</span>. Seluruh data dilindungi dan hanya digunakan untuk administrasi ibadah Haji &amp; Umroh.</p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

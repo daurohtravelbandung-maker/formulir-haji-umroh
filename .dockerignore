@@ -1,0 +1,6 @@
+.git
+.gitignore
+google-apps-script
+PANDUAN_INTEGRASI.md
+*.md
+.DS_Store
