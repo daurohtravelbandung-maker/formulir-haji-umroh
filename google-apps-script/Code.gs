@@ -12,6 +12,10 @@
  * 6. Klik "Terapkan" (Deploy), salin URL Web App yang muncul, lalu tempel ke file config.js (APPS_SCRIPT_URL).
  */
 
+// Alamat email yang menerima pemberitahuan setiap ada pendaftaran baru.
+// Pisahkan dengan koma jika lebih dari satu, contoh: 'a@gmail.com,b@gmail.com'
+var NOTIFY_EMAIL = 'traveldauroh@gmail.com';
+
 var SHEET_CONFIG = {
   pendaftaran_umroh: {
     sheetName: 'Data Pendaftar Umroh',
@@ -192,6 +196,13 @@ function doPost(e) {
 
     sheet.appendRow(rowValues);
 
+    // Kirim email pemberitahuan. Jika gagal (mis. kuota harian habis), data tetap tersimpan di sheet.
+    try {
+      sendNotificationEmail_(data, regId, formattedTimestamp, targetSheetName);
+    } catch (mailErr) {
+      console.error('Gagal kirim email notifikasi: ' + (mailErr && mailErr.message ? mailErr.message : mailErr));
+    }
+
     return jsonResponse_({
       status: 'success',
       registrationId: regId,
@@ -276,6 +287,110 @@ function buildRowFromHeaders_(headers, map) {
 
     return '';
   });
+}
+
+/**
+ * Mengirim email berisi data pendaftaran lengkap ke NOTIFY_EMAIL.
+ */
+function sendNotificationEmail_(data, regId, timestamp, sheetName) {
+  if (!NOTIFY_EMAIL) return;
+
+  var v = function (val) {
+    return String(val === undefined || val === null ? '' : val).trim();
+  };
+  var programLabel = v(data.program_label) || sheetName;
+
+  var rows = [
+    ['Program', programLabel],
+    ['No. Registrasi', regId],
+    ['Waktu Daftar', timestamp],
+    ['Nama Lengkap', v(data.nama_lengkap)],
+    ['Email', v(data.email)],
+    ['Nomor KTP', v(data.no_ktp)],
+    ['Tempat Lahir', v(data.tempat_lahir)],
+    ['Tanggal Lahir', v(data.tanggal_lahir)],
+    ['No. HP (WhatsApp)', v(data.no_hp)],
+    ['Jenis Kelamin', v(data.jenis_kelamin)],
+    ['Kewarganegaraan', v(data.kewarganegaraan)],
+    ['Sudah Pernah Haji/Umroh', v(data.pernah_haji_umroh)],
+    ['Alamat Lengkap', v(data.alamat)],
+    ['Pendaftaran Untuk', v(data.pendaftaran_untuk)],
+    ['Jumlah Jamaah', v(data.jumlah_jamaah)],
+  ];
+  if (v(data.jenis_paket)) {
+    rows.push(['Rencana Tanggal Keberangkatan', v(data.tgl_berangkat)]);
+    rows.push(['Jenis Paket', v(data.jenis_paket)]);
+    rows.push(['Jenis Kamar', v(data.jenis_kamar)]);
+  }
+  rows.push(['Catatan Tambahan', v(data.catatan) || '-']);
+  rows.push(['Persetujuan S&K', v(data.persetujuan_snk) || 'Setuju']);
+  rows.push(['Tersimpan di Sheet', sheetName]);
+
+  var htmlRows = rows.map(function (r) {
+    return '<tr>' +
+      '<td style="padding:8px 12px;border:1px solid #e5e7eb;background:#f9fafb;font-weight:600;white-space:nowrap;vertical-align:top;">' + escapeHtml_(r[0]) + '</td>' +
+      '<td style="padding:8px 12px;border:1px solid #e5e7eb;">' + escapeHtml_(r[1]).replace(/\n/g, '<br>') + '</td>' +
+      '</tr>';
+  }).join('');
+
+  var htmlBody =
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#111827;">' +
+    '<h2 style="margin:0 0 4px;color:#064e3b;">Pendaftaran Baru: ' + escapeHtml_(programLabel) + '</h2>' +
+    '<p style="margin:0 0 16px;color:#4b5563;">Ada jamaah baru yang mengisi formulir di formulir.daurohtravel.id.</p>' +
+    '<table style="border-collapse:collapse;width:100%;max-width:640px;">' + htmlRows + '</table>' +
+    '</div>';
+
+  var textBody = rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n');
+
+  var options = {
+    to: NOTIFY_EMAIL,
+    subject: '[Pendaftaran Baru] ' + programLabel + ' - ' + (v(data.nama_lengkap) || 'Tanpa Nama') + ' (' + regId + ')',
+    body: textBody,
+    htmlBody: htmlBody,
+    name: 'Formulir Dauroh Travel',
+  };
+  var applicantEmail = v(data.email);
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(applicantEmail)) {
+    options.replyTo = applicantEmail;
+  }
+
+  MailApp.sendEmail(options);
+}
+
+/**
+ * Jalankan fungsi ini sekali dari editor Apps Script (pilih "testKirimEmail" lalu klik Jalankan)
+ * untuk memberi izin kirim email dan mengecek email pemberitahuan. Tidak menulis apa pun ke sheet.
+ */
+function testKirimEmail() {
+  sendNotificationEmail_({
+    program_label: 'Pendaftaran Umroh (TES)',
+    nama_lengkap: 'Contoh Jamaah',
+    email: '',
+    no_ktp: '3273000000000000',
+    tempat_lahir: 'Bandung',
+    tanggal_lahir: '1990-01-01',
+    no_hp: '081234567890',
+    jenis_kelamin: 'Laki-laki',
+    kewarganegaraan: 'WNI',
+    pernah_haji_umroh: 'Belum',
+    alamat: 'Jl. Contoh No. 1, Bandung',
+    pendaftaran_untuk: 'Diri Sendiri',
+    jumlah_jamaah: 1,
+    tgl_berangkat: '2027-03-01',
+    jenis_paket: 'Reguler',
+    jenis_kamar: 'Quad',
+    catatan: 'Ini email tes.',
+    persetujuan_snk: 'Setuju',
+  }, 'TES-00000000-0000', Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyyy-MM-dd HH:mm:ss'), 'Data Pendaftar Umroh');
+}
+
+function escapeHtml_(str) {
+  return String(str === undefined || str === null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function generateRegistrationId_(prefix, dateObj, tz, lastRow) {
