@@ -8,9 +8,6 @@ window.APP_CONFIG = {
   BRAND_NAME: 'Dauroh Travel',
   BRAND_TAGLINE: 'Portal Pendaftaran & Tabungan Haji dan Umroh',
 
-  // Nomor WhatsApp admin untuk tombol konfirmasi (format internasional tanpa + atau spasi, contoh: 6281234567890)
-  WHATSAPP_ADMIN: '6281234567890',
-
   // URL Web App hasil deploy Google Apps Script (lihat PANDUAN_INTEGRASI.md)
   // Jika masih kosong (""), aplikasi berjalan dalam Mode Simulasi (tetap bisa diuji coba penuh tanpa mengirim ke Google Sheets)
   APPS_SCRIPT_URL: '',

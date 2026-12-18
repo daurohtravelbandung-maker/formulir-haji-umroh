@@ -41,13 +41,12 @@ Buka file Google Spreadsheet Anda yang sudah ada. Secara default, aplikasi akan 
 
 ## Langkah 3: Hubungkan URL ke Aplikasi Web (`config.js`)
 
-Buka file `config.js` dan sesuaikan 3 hal berikut:
+Buka file `config.js` dan sesuaikan hal berikut:
 
 ```js
 window.APP_CONFIG = {
   BRAND_NAME: 'Dauroh Travel', // Ganti dengan nama travel Anda
   BRAND_TAGLINE: 'Portal Pendaftaran & Tabungan Haji dan Umroh',
-  WHATSAPP_ADMIN: '6281234567890', // Nomor WA admin (format 628xxx)
   APPS_SCRIPT_URL: 'https://script.google.com/macros/s/TEMPEL_URL_ANDA_DISINI/exec',
   ...
 };

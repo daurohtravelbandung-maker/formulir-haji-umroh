@@ -237,7 +237,6 @@
   const initBrandAndConfig = () => {
     const brandName = CONFIG.BRAND_NAME || 'Dauroh Travel';
     const brandTagline = CONFIG.BRAND_TAGLINE || 'Portal Pendaftaran & Tabungan Haji dan Umroh';
-    const waNumber = (CONFIG.WHATSAPP_ADMIN || '').replace(/\D/g, '');
 
     document.title = `Pendaftaran Haji & Umroh — ${brandName}`;
     document.getElementById('brand-name').textContent = brandName;
@@ -245,14 +244,6 @@
     document.getElementById('footer-brand').textContent = brandName;
     document.getElementById('footer-year').textContent = String(new Date().getFullYear());
     consentLabelText.textContent = `Saya menyatakan bahwa data yang saya isikan adalah benar, dan saya telah membaca serta menyetujui seluruh Syarat & Ketentuan dari ${brandName}.`;
-
-    const waHelpLink = document.getElementById('header-wa-link');
-    if (waNumber) {
-      const text = encodeURIComponent(`Assalamu'alaikum Admin ${brandName}, saya butuh bantuan terkait pendaftaran Haji/Umroh.`);
-      waHelpLink.href = `https://wa.me/${waNumber}?text=${text}`;
-    } else {
-      waHelpLink.hidden = true;
-    }
 
     // Show notice banner if Apps Script URL is not configured yet
     if (!CONFIG.APPS_SCRIPT_URL) {
@@ -731,30 +722,6 @@
       list.append(item);
     });
 
-    // Build WhatsApp Confirmation URL
-    const waAdmin = (CONFIG.WHATSAPP_ADMIN || '').replace(/\D/g, '');
-    const waBtn = document.getElementById('btn-wa-confirm');
-    if (waAdmin) {
-      const lines = [
-        `Assalamu'alaikum Admin ${CONFIG.BRAND_NAME || 'Dauroh Travel'},`,
-        '',
-        'Saya telah mengisi formulir pendaftaran dengan data berikut:',
-        `*No. Registrasi:* ${regId}`,
-        `*Program:* ${data.program_label}`,
-        `*Nama:* ${data.nama_lengkap}`,
-        `*Jumlah Jamaah:* ${data.jumlah_jamaah} Orang`,
-      ];
-      if (data.jenis_paket) {
-        lines.push(`*Paket:* ${data.jenis_paket} (${data.jenis_kamar})`);
-        lines.push(`*Rencana Berangkat:* ${formatDateIndo(data.tgl_berangkat)}`);
-      }
-      lines.push('', 'Mohon arahan untuk langkah selanjutnya. Terima kasih.');
-      waBtn.href = `https://wa.me/${waAdmin}?text=${encodeURIComponent(lines.join('\n'))}`;
-      waBtn.hidden = false;
-    } else {
-      waBtn.hidden = true;
-    }
-
     clearDraft();
     goToStep(5);
   };
@@ -813,7 +780,7 @@
       showSuccessScreen(data, result.registrationId || generateLocalRegId(prog.code), false);
     } catch (err) {
       setLoadingState(false);
-      submitAlert.textContent = `Terjadi kendala saat mengirim pendaftaran: ${err.message}. Silakan coba lagi atau hubungi Admin via WhatsApp.`;
+      submitAlert.textContent = `Terjadi kendala saat mengirim pendaftaran: ${err.message}. Silakan coba lagi.`;
       submitAlert.hidden = false;
       submitAlert.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
