@@ -10,7 +10,7 @@ window.APP_CONFIG = {
 
   // URL Web App hasil deploy Google Apps Script (lihat PANDUAN_INTEGRASI.md)
   // Jika masih kosong (""), aplikasi berjalan dalam Mode Simulasi (tetap bisa diuji coba penuh tanpa mengirim ke Google Sheets)
-  APPS_SCRIPT_URL: '',
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbw2u8bRBqy_R8IklxTRHLOsmTdKq-2FGNLhju8F_W7LFhMpOlj_jBiHzrxWsBb6kYhphg/exec',
 
   // Pemetaan nama tab/sheet di Google Sheets untuk masing-masing program
   SHEET_NAMES: {
