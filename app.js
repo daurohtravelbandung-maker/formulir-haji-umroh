@@ -689,7 +689,6 @@
   };
 
   const showSuccessScreen = (data, regId, isDemo) => {
-    document.getElementById('success-reg-id').textContent = regId;
     document.getElementById('success-mode-badge').textContent = isDemo
       ? 'Mode Simulasi'
       : `Tersimpan di Sheet "${data.sheet_name}"`;
