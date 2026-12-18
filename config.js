@@ -14,10 +14,10 @@ window.APP_CONFIG = {
 
   // Pemetaan nama tab/sheet di Google Sheets untuk masing-masing program
   SHEET_NAMES: {
-    pendaftaran_umroh: 'Pendaftaran Umroh',
-    pendaftaran_haji: 'Pendaftaran Haji Khusus',
-    tabungan_umroh: 'Tabungan Umroh',
-    tabungan_haji: 'Tabungan Haji Khusus',
+    pendaftaran_umroh: 'Data Pendaftar Umroh',
+    pendaftaran_haji: 'Data Pendaftar Haji Khusus',
+    tabungan_umroh: 'Data Tabungan Umroh',
+    tabungan_haji: 'Data Tabungan Haji Khusus',
   },
 
   // Daftar pilihan paket Umroh

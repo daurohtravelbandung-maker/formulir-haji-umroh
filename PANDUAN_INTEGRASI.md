@@ -7,10 +7,10 @@ Aplikasi formulir ini dirancang agar dapat langsung terhubung ke **file Google S
 ## Langkah 1: Pastikan Nama Tab/Sheet di Google Spreadsheet
 
 Buka file Google Spreadsheet Anda yang sudah ada. Secara default, aplikasi akan mengirim data ke 4 tab/sheet berikut:
-1. `Pendaftaran Umroh`
-2. `Pendaftaran Haji Khusus`
-3. `Tabungan Umroh`
-4. `Tabungan Haji Khusus`
+1. `Data Pendaftar Umroh`
+2. `Data Pendaftar Haji Khusus`
+3. `Data Tabungan Umroh`
+4. `Data Tabungan Haji Khusus`
 
 > **Tips:**
 > - Jika nama tab di spreadsheet Anda berbeda (misalnya `Umroh` atau `Haji`), Anda cukup menyesuaikan namanya di file `config.js` pada bagian `SHEET_NAMES`.

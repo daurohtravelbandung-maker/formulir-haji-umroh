@@ -8,25 +8,25 @@
     pendaftaran_umroh: {
       label: 'Pendaftaran Umroh',
       code: 'UMR',
-      sheetName: CONFIG.SHEET_NAMES?.pendaftaran_umroh || 'Pendaftaran Umroh',
+      sheetName: CONFIG.SHEET_NAMES?.pendaftaran_umroh || 'Data Pendaftar Umroh',
       hasUmrohFields: true,
     },
     pendaftaran_haji: {
       label: 'Pendaftaran Haji Khusus',
       code: 'HJK',
-      sheetName: CONFIG.SHEET_NAMES?.pendaftaran_haji || 'Pendaftaran Haji Khusus',
+      sheetName: CONFIG.SHEET_NAMES?.pendaftaran_haji || 'Data Pendaftar Haji Khusus',
       hasUmrohFields: false,
     },
     tabungan_umroh: {
       label: 'Tabungan Umroh',
       code: 'TBU',
-      sheetName: CONFIG.SHEET_NAMES?.tabungan_umroh || 'Tabungan Umroh',
+      sheetName: CONFIG.SHEET_NAMES?.tabungan_umroh || 'Data Tabungan Umroh',
       hasUmrohFields: false,
     },
     tabungan_haji: {
       label: 'Tabungan Haji Khusus',
       code: 'TBH',
-      sheetName: CONFIG.SHEET_NAMES?.tabungan_haji || 'Tabungan Haji Khusus',
+      sheetName: CONFIG.SHEET_NAMES?.tabungan_haji || 'Data Tabungan Haji Khusus',
       hasUmrohFields: false,
     },
   };

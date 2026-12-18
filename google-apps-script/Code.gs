@@ -14,7 +14,7 @@
 
 var SHEET_CONFIG = {
   pendaftaran_umroh: {
-    sheetName: 'Pendaftaran Umroh',
+    sheetName: 'Data Pendaftar Umroh',
     prefix: 'UMR',
     headers: [
       'Timestamp',
@@ -39,7 +39,7 @@ var SHEET_CONFIG = {
     ],
   },
   pendaftaran_haji: {
-    sheetName: 'Pendaftaran Haji Khusus',
+    sheetName: 'Data Pendaftar Haji Khusus',
     prefix: 'HJK',
     headers: [
       'Timestamp',
@@ -61,7 +61,7 @@ var SHEET_CONFIG = {
     ],
   },
   tabungan_umroh: {
-    sheetName: 'Tabungan Umroh',
+    sheetName: 'Data Tabungan Umroh',
     prefix: 'TBU',
     headers: [
       'Timestamp',
@@ -83,7 +83,7 @@ var SHEET_CONFIG = {
     ],
   },
   tabungan_haji: {
-    sheetName: 'Tabungan Haji Khusus',
+    sheetName: 'Data Tabungan Haji Khusus',
     prefix: 'TBH',
     headers: [
       'Timestamp',
