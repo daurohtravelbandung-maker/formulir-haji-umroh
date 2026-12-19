@@ -898,7 +898,6 @@
     form.addEventListener('submit', handleSubmit);
 
     // Success screen actions
-    document.getElementById('btn-print').addEventListener('click', () => window.print());
     document.getElementById('btn-new-registration').addEventListener('click', () => {
       form.reset();
       clearDraft();
